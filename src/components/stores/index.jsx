@@ -1,5 +1,6 @@
-import React from "react";
-import { useState } from "react";
+import { useState } from 'react';
+import { ShoppingCart, Plus, User } from 'lucide-react';
+
 
 const Stores = () => {
   const [itemQuantity, setItemQuantity] = useState("");
@@ -57,11 +58,11 @@ const Stores = () => {
       counters.map((counter) =>
         counter.id === counterId
           ? {
-              ...counter,
-              customers: counter.customers.filter(
-                (_, idx) => idx !== customerIndex
-              ),
-            }
+            ...counter,
+            customers: counter.customers.filter(
+              (_, idx) => idx !== customerIndex
+            ),
+          }
           : counter
       )
     );
@@ -94,7 +95,7 @@ const Stores = () => {
               />
               <button
                 onClick={addItemsToCounter}
-                className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors flex items-center gap-2 shadow-md"
+                className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors flex items-center gap-2 shadow-md cursor-pointer"
               >
                 <Plus className="w-5 h-5" />
                 Add Customer
@@ -113,17 +114,15 @@ const Stores = () => {
               return (
                 <div
                   key={counter.id}
-                  className={`p-4 rounded-xl border-2 transition-all ${
-                    isMinCounter
-                      ? "bg-green-50 border-green-400 shadow-lg"
-                      : "bg-gray-50 border-gray-200"
-                  }`}
+                  className={`p-4 rounded-xl border-2 transition-all ${isMinCounter
+                    ? "bg-green-50 border-green-400 shadow-lg"
+                    : "bg-gray-50 border-gray-200"
+                    }`}
                 >
                   <div className="text-center mb-3">
                     <div
-                      className={`text-sm font-semibold mb-1 ${
-                        isMinCounter ? "text-green-700" : "text-gray-600"
-                      }`}
+                      className={`text-sm font-semibold mb-1 ${isMinCounter ? "text-green-700" : "text-gray-600"
+                        }`}
                     >
                       Counter {counter.id}
                       {isMinCounter && (
@@ -133,9 +132,8 @@ const Stores = () => {
                       )}
                     </div>
                     <div
-                      className={`text-3xl font-bold ${
-                        isMinCounter ? "text-green-600" : "text-gray-800"
-                      }`}
+                      className={`text-3xl font-bold ${isMinCounter ? "text-green-600" : "text-gray-800"
+                        }`}
                     >
                       {totalItems}
                     </div>
@@ -160,7 +158,7 @@ const Stores = () => {
                         </div>
                         <button
                           onClick={() => removeCustomer(counter.id, idx)}
-                          className="text-red-500 hover:text-red-700 text-xs font-semibold"
+                          className="text-red-500 hover:text-red-700 text-xs font-semibold cursor-pointer"
                         >
                           ✕
                         </button>
@@ -191,7 +189,7 @@ const Stores = () => {
             </div>
             <button
               onClick={resetCounters}
-              className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+              className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors cursor-pointer"
             >
               Reset All Counters
             </button>
